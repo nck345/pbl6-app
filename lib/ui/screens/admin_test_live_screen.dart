@@ -3,6 +3,7 @@ import '../../core/constants.dart';
 import '../../state/app_state.dart';
 import '../widgets/common.dart';
 import '../widgets/mjpeg_view.dart';
+import '../widgets/ptt_button.dart';
 import '../widgets/radar_widget.dart';
 
 class AdminTestLiveScreen extends StatefulWidget {
@@ -179,6 +180,8 @@ class _AdminTestLiveScreenState extends State<AdminTestLiveScreen> {
                   FilledButton(onPressed: () => _sendMsg(_msg.text), child: const Text('Gửi')),
                 ],
               ),
+              const SizedBox(height: 10),
+              PttButton(state: s),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 6,

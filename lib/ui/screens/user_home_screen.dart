@@ -3,6 +3,7 @@ import '../../core/constants.dart';
 import '../../state/app_state.dart';
 import '../widgets/common.dart';
 import '../widgets/mjpeg_view.dart';
+import '../widgets/ptt_button.dart';
 
 class UserHomeScreen extends StatefulWidget {
   final AppState state;
@@ -184,6 +185,8 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
                   FilledButton(onPressed: () => _sendMsg(_msg.text), child: const Text('Gửi')),
                 ],
               ),
+              const SizedBox(height: 10),
+              PttButton(state: s),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 6,

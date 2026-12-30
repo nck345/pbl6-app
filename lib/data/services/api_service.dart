@@ -115,6 +115,15 @@ class ApiService {
     return _handle(res, '/api/training/jobs');
   }
 
+  Future<Map<String, dynamic>> uploadVoiceMessage(Uint8List wavBytes) async {
+    final req = http.MultipartRequest('POST', uri('/api/caregiver/voice'));
+    req.headers.addAll(authHeaders());
+    req.files.add(http.MultipartFile.fromBytes('audio', wavBytes, filename: 'ptt.wav'));
+    final streamed = await req.send().timeout(const Duration(seconds: 25));
+    final res = await http.Response.fromStream(streamed);
+    return _handle(res, '/api/caregiver/voice');
+  }
+
   String? cachedAddress(double lat, double lng) =>
       _geoCache['${lat.toStringAsFixed(4)},${lng.toStringAsFixed(4)}'];
 
