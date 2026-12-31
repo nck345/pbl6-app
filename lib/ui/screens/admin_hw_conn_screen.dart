@@ -35,7 +35,7 @@ class _AdminHwConnScreenState extends State<AdminHwConnScreen> {
   void _sync(Map<String, dynamic> st) {
     if (_seeded || st.isEmpty) return;
     _nameCtrl.text = (st['device_name'] ?? 'BlindNav').toString();
-    _emgCtrl.text = (st['emergency_distance_m'] ?? 0.6).toString();
+    _emgCtrl.text = (st['emergency_distance_m'] ?? 1.0).toString();
     _trigCtrl.text = (st['ultrasonic_trig_pin'] ?? 27).toString();
     _echoCtrl.text = (st['ultrasonic_echo_pin'] ?? 17).toString();
     _gpsPortCtrl.text = (st['gps_port'] ?? '/dev/serial0').toString();
@@ -47,7 +47,7 @@ class _AdminHwConnScreenState extends State<AdminHwConnScreen> {
     try {
       await widget.state.updateSettings({
         'device_name': _nameCtrl.text.trim(),
-        'emergency_distance_m': double.tryParse(_emgCtrl.text.trim()) ?? 0.6,
+        'emergency_distance_m': double.tryParse(_emgCtrl.text.trim()) ?? 1.0,
         'ultrasonic_trig_pin': int.tryParse(_trigCtrl.text.trim()) ?? 27,
         'ultrasonic_echo_pin': int.tryParse(_echoCtrl.text.trim()) ?? 17,
         'gps_port': _gpsPortCtrl.text.trim(),
@@ -213,7 +213,7 @@ class _AdminHwConnScreenState extends State<AdminHwConnScreen> {
               TextField(
                 controller: _emgCtrl,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: const InputDecoration(labelText: 'Ngưỡng khẩn cấp HC-SR04 tính theo mét'),
+                decoration: const InputDecoration(labelText: 'Ngưỡng khẩn cấp HC-SR04 (0.2 - 3.5 m)'),
               ),
               const SizedBox(height: 10),
               Row(

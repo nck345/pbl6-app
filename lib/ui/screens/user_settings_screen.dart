@@ -13,6 +13,7 @@ class UserSettingsScreen extends StatefulWidget {
 
 class _UserSettingsScreenState extends State<UserSettingsScreen> {
   double? _localVol;
+  double? _localEmgDist;
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +22,10 @@ class _UserSettingsScreenState extends State<UserSettingsScreen> {
         ((s.settings['speaker_volume'] is num)
             ? (s.settings['speaker_volume'] as num).toDouble()
             : 100.0);
+    final emgDist = _localEmgDist ??
+        ((s.settings['emergency_distance_m'] is num)
+            ? (s.settings['emergency_distance_m'] as num).toDouble()
+            : 1.0);
     final ttsEnabled = s.settings['tts_enabled'] != false;
 
     return ListView(
@@ -52,6 +57,39 @@ class _UserSettingsScreenState extends State<UserSettingsScreen> {
                     if (context.mounted) showAppSnack(context, e.toString(), isError: true);
                   } finally {
                     if (mounted) setState(() => _localVol = null);
+                  }
+                },
+              ),
+              const Divider(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text('Khoảng cách cảnh báo', style: TextStyle(fontWeight: FontWeight.w700)),
+                  TagBadge('${emgDist.clamp(0.2, 3.5).toStringAsFixed(2)} m', kind: TagKind.warn),
+                ],
+              ),
+              const SizedBox(height: 2),
+              const Text(
+                'Phát tiếng bíp khẩn cấp khi vật cản gần hơn ngưỡng này (0.20 - 3.50 m)',
+                style: TextStyle(fontSize: 12),
+              ),
+              Slider(
+                value: emgDist.clamp(0.2, 3.5),
+                min: 0.2,
+                max: 3.5,
+                divisions: 66,
+                onChanged: (v) => setState(() => _localEmgDist = v),
+                onChangeEnd: (v) async {
+                  final rounded = double.parse(v.toStringAsFixed(2));
+                  try {
+                    await s.updateSettings({'emergency_distance_m': rounded});
+                    if (context.mounted) {
+                      showAppSnack(context, 'Đã lưu khoảng cách cảnh báo: ${rounded.toStringAsFixed(2)} m.');
+                    }
+                  } catch (e) {
+                    if (context.mounted) showAppSnack(context, e.toString(), isError: true);
+                  } finally {
+                    if (mounted) setState(() => _localEmgDist = null);
                   }
                 },
               ),
